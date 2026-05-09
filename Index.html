@@ -1,0 +1,195 @@
+ <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deobfuscated Script</title>
+    <!-- Prism.js cho VS Code Theme -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --topbar-color: #161b22;
+            --tab-active: #58a6ff;
+            --text-main: #c9d1d9;
+            --text-dim: #8b949e;
+            --discord-color: #5865f2;
+            --success-color: #7ee787;
+        }
+
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #484f58; }
+
+        html, body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            background-color: var(--topbar-color);
+            padding: 15px 20px;
+            border-bottom: 1px solid #30363d;
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .topbar-title { font-size: 1.2rem; font-weight: bold; color: var(--tab-active); }
+
+        .container {
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+            padding-bottom: 120px;
+        }
+
+        .header-group { margin-bottom: 15px; }
+        h2 { margin: 0; color: var(--tab-active); font-size: 1.5rem; }
+        p.description { margin: 5px 0; color: var(--text-dim); font-size: 0.95rem; }
+
+        .code-wrapper {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #30363d;
+            background-color: #1d1d1d;
+            margin-top: 10px;
+        }
+
+        /* CẬP NHẬT: Font chữ nhỏ lại cho chuyên nghiệp */
+        pre[class*="language-"] { 
+            margin: 0 !important; 
+            max-height: 450px; 
+            overflow: auto !important; 
+            font-size: 0.5rem !important; /* Resize chữ nhỏ lại */
+            line-height: 1.4 !important;
+        }
+
+        .copy-button {
+            position: absolute; top: 10px; right: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none; color: white; padding: 8px 10px;
+            border-radius: 6px; cursor: pointer; z-index: 10;
+            opacity: 0; transition: all 0.3s ease;
+            outline: none;
+            user-select: none;
+        }
+
+        .code-wrapper:hover .copy-button { opacity: 1; }
+        .copy-button:active { transform: scale(0.9); }
+
+        .bottom-bar {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background-color: var(--topbar-color);
+            border-top: 1px solid #30363d;
+            padding: 15px 20px;
+            display: flex; justify-content: center; z-index: 2000;
+        }
+
+        .join-discord-sticky {
+            background-color: var(--discord-color);
+            color: white; text-decoration: none; font-weight: bold;
+            padding: 12px 40px; border-radius: 8px;
+            display: flex; align-items: center; gap: 10px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
+            outline: none;
+            user-select: none;
+        }
+
+        .join-discord-sticky:hover {
+            background-color: #4752c4;
+            transform: translateY(-2px);
+        }
+
+        hr { border: 0.5px solid #30363d; margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="topbar-title"><i class="fa-solid fa-code"></i> Deobfuscated Scripts</div>
+    </div>
+
+    <div class="container">
+        <div id="main-content">
+            <!-- Script blocks giữ nguyên -->
+            <div class="header-group">
+                <h2>Redz Hub</h2>
+                <p class="description">A powerful script for Blox Fruits</p>
+            </div>
+            <div class="code-wrapper">
+                <button class="copy-button" onclick="executeCopy(this)"><i class="fa-regular fa-copy"></i></button>
+                <pre><code class="language-lua" id="code-output-redz">Loading...</code></pre>
+            </div>
+            <hr>
+            <div class="header-group">
+                <h2>Trash Can Moveset</h2>
+                <p class="description">Pickup random trash can and throw in TSB</p>
+            </div>
+            <div class="code-wrapper">
+                <button class="copy-button" onclick="executeCopy(this)"><i class="fa-regular fa-copy"></i></button>
+                <pre><code class="language-lua" id="code-output-trash">Loading...</code></pre>
+            </div>
+            <hr>
+            <div class="header-group">
+                <h2>MUI Goku</h2>
+                <p class="description">Effect client-side and animation server-side</p>
+            </div>
+            <div class="code-wrapper">
+                <button class="copy-button" onclick="executeCopy(this)"><i class="fa-regular fa-copy"></i></button>
+                <pre><code class="language-lua" id="code-output-goku">Loading...</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-bar">
+        <a href="https://discord.gg/25ms" target="_blank" class="join-discord-sticky">
+            <i class="fa-brands fa-discord"></i> Join Discord 25ms
+        </a>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-lua.min.js"></script>
+
+    <script>
+        const baseUrl = "https://raw.githubusercontent.com/tienxida112-blip/Deobfuscated-Script/refs/heads/main/";
+
+        async function fetchScript(fileName, elementId) {
+            try {
+                const response = await fetch(baseUrl + fileName);
+                const text = await response.text();
+                const container = document.getElementById(elementId);
+                container.textContent = text;
+                Prism.highlightElement(container);
+            } catch (e) {
+                document.getElementById(elementId).textContent = "-- Error loading script --";
+            }
+        }
+
+        function executeCopy(button) {
+            const code = button.nextElementSibling.innerText;
+            const icon = button.querySelector('i');
+            navigator.clipboard.writeText(code).then(() => {
+                icon.className = 'fa-solid fa-check';
+                icon.style.color = 'var(--success-color)';
+                setTimeout(() => {
+                    icon.className = 'fa-regular fa-copy';
+                    icon.style.color = 'white';
+                }, 2000);
+            });
+        }
+
+        window.onload = () => {
+            fetchScript('Redz.luau', 'code-output-redz');
+            fetchScript('TrashCanMoveset.luau', 'code-output-trash');
+            fetchScript('Ultra_Instict.luau', 'code-output-goku');
+        };
+    </script>
+</body>
+</html>
