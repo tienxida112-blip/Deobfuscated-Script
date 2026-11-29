@@ -1,4 +1,4 @@
-ocal v1 = unpack or table.unpack
+local v1 = unpack or table.unpack
 local t1 = { ... }
 local v3 = t1[2]
 local v4 = t1[1]
